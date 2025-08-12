@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Mini App Demo</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body { font-family: sans-serif; text-align: center; padding: 20px; }
+    button { padding: 10px 20px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <h1 id="greeting">Halo!</h1>
+  <p>Ini Mini App Demo untuk Telegram.</p>
+  <button onclick="sendData()">Kirim Pesan ke Bot</button>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+    document.getElementById("greeting").innerText = `Halo, ${tg.initDataUnsafe?.user?.first_name || "Pengunjung"}!`;
+
+    function sendData() {
+      tg.sendData("User klik tombol di mini app!");
+    }
+  </script>
+</body>
+</html>
